@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local CTI Pipeline</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 820px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    h1 { font-size: 1.4rem; }
+    .article { border-bottom: 1px solid #ddd; padding: 0.8rem 0; }
+    .article a { font-weight: 600; text-decoration: none; }
+    .meta { color: #666; font-size: 0.85rem; margin-top: 0.2rem; }
+    .summary { margin-top: 0.4rem; }
+    #status { color: #888; }
+  </style>
+</head>
+<body>
+  <h1>Local CTI Pipeline</h1>
+  <p id="status">Loading articles...</p>
+  <div id="articles"></div>
+
+  <script>
+    async function loadArticles() {
+      const status = document.getElementById("status");
+      const container = document.getElementById("articles");
+      try {
+        const res = await fetch("/api/articles");
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const items = await res.json();
+        if (!items.length) {
+          status.textContent = "No articles yet.";
+          return;
+        }
+        status.textContent = items.length + " articles";
+        for (const a of items) {
+          const div = document.createElement("div");
+          div.className = "article";
+          const title = a.title || a.url || "(untitled)";
+          const link = a.url ? `<a href="${a.url}" target="_blank" rel="noopener">${title}</a>` : title;
+          const meta = [a.source, a.published].filter(Boolean).join(" &middot; ");
+          div.innerHTML =
+            link +
+            (meta ? `<div class="meta">${meta}</div>` : "") +
+            (a.summary ? `<div class="summary">${a.summary}</div>` : "");
+          container.appendChild(div);
+        }
+      } catch (err) {
+        status.textContent = "Failed to load articles: " + err.message;
+      }
+    }
+    loadArticles();
+  </script>
+</body>
+</html>

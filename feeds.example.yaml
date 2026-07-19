@@ -1,0 +1,16 @@
+# Example feed definitions for the local CTI pipeline.
+# Copy this file to `feeds.yaml` and replace the placeholders below with
+# the RSS/Atom feeds you want to collect.
+
+feeds:
+  - name: "Example Security Blog"
+    url: "https://example.com/security/feed.xml"
+    enabled: true
+
+  - name: "Example Vendor Advisories"
+    url: "https://example.org/advisories/rss"
+    enabled: true
+
+  - name: "Example Research Feed"
+    url: "https://research.example.net/atom.xml"
+    enabled: false

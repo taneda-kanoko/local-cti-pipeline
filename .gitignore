@@ -1,0 +1,12 @@
+# Local data / secrets
+data/*.db
+.env
+config.yaml
+feeds.yaml
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/

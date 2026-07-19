@@ -1,0 +1,26 @@
+# Example configuration for the local CTI pipeline.
+# Copy this file to `config.yaml` and adjust values for your environment.
+# `config.yaml` is git-ignored so your local settings stay private.
+
+ollama:
+  # Base URL of a locally running Ollama server.
+  base_url: "http://localhost:11434"
+  # Model tag used for summarization.
+  model: "qwen2.5:14b"
+
+collection:
+  # How many hours back to consider articles as "recent".
+  hours_back: 24
+  # Maximum number of articles to pull from a single feed per run.
+  max_per_feed: 20
+  # Similarity threshold (0.0-1.0) above which two articles are treated
+  # as duplicates and merged.
+  dedup_threshold: 0.75
+
+summarization:
+  # Request timeout (seconds) for a single Ollama call.
+  timeout: 120
+
+storage:
+  # Path to the SQLite database file (created on first run).
+  db_path: "data/articles.db"
